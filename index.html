@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wayfinder, study abroad</title>
+<link rel="icon" href="favicon.svg">
+<meta name="description" content="Find a course abroad that fits you, then get help with the visa, the room and the loan.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>try{if(localStorage.getItem('wayfinder-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="root.css?v=36">
+<link rel="stylesheet" href="nav.css?v=36">
+<link rel="stylesheet" href="landing.css?v=36">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav"></header>
+<script src="nav.js?v=36"></script>
+
+<main id="main">
+<section id="top" class="hero">
+  <video id="herovid" src="https://videos.pexels.com/video-files/8198511/8198511-hd_1920_1080_25fps.mp4" poster="https://images.pexels.com/videos/8198511/pexels-photo-8198511.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" muted loop playsinline autoplay aria-hidden="true" tabindex="-1"></video>
+  <div class="in">
+    <h1>Your seat is out there.</h1>
+    <p>Find the course that fits, then get help with your visa, your room and your loan.</p>
+    <div class="cta"><button class="btn sun" data-call>Get a call back</button><button class="btn glass" data-signup>Sign up</button></div>
+  </div>
+</section>
+
+<section id="why" class="band">
+  <div class="wrap why">
+    <div class="phones" role="img" aria-label="Two phones showing the Wayfinder app: a list of matched universities, and the map of chosen places">
+      <div class="ph back"><img src="app-map.webp" alt=""></div>
+      <div class="ph front" id="mini"></div>
+    </div>
+    <div>
+      <h2>What makes us stand out</h2>
+      <dl class="reasons">
+        <div><dt>AI-powered course search</dt><dd>Share your marks and budget. You get a short list that fits.</dd></div>
+        <div><dt>Your own adviser, 24/7</dt><dd>One person who knows your file, at any hour.</dd></div>
+        <div><dt>On iPhone and Android</dt><dd>Your shortlist goes wherever you go.</dd></div>
+      </dl>
+      <div class="cta"><button class="btn" data-store="App Store">App Store</button><button class="btn" data-store="Google Play">Google Play</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="numbers" class="band three">
+  <div class="wrap numrow">
+    <div><h2>Why students choose us</h2><p>Over twenty years of getting students to the right campus.</p></div>
+    <dl class="nums">
+      <div><dt>Countries</dt><dd data-to="30">30</dd></div>
+      <div><dt>Students enrolled</dt><dd data-to="1500" data-plus>1,500+</dd></div>
+      <div><dt>Awards won</dt><dd data-to="10">10</dd></div>
+      <div><dt>Founded in</dt><dd data-to="2003" data-year>2003</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="stories" class="band">
+  <div class="mid head wrap"><h2>Hear it from students</h2><p>Students review their time abroad, in their own words.</p></div>
+  <div id="stage" role="group" aria-roledescription="carousel" aria-label="Student reviews"><div id="ring"></div></div>
+  <div class="wrap mid"><p id="cap" aria-live="polite"></p>
+    <div class="ctrl"><button class="icon" id="prev" aria-label="Previous review"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="icon" id="hold" aria-label="Pause"></button><button class="icon" id="next" aria-label="Next review"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <p class="fine">Prototype. These are stock photos. Real student reviews go here.</p></div>
+</section>
+
+<section id="countries" class="band two">
+  <div class="wrap"><div class="head"><h2>Popular packages</h2><p>Course, visa help and a room, in one price.</p></div><ul id="packs"></ul></div>
+</section>
+
+<section id="courses" class="band">
+  <div class="wrap"><div class="head"><h2>Popular courses</h2><p>The subjects students pick most.</p></div><ul id="subj"></ul></div>
+</section>
+
+<section id="contact" class="band dark">
+  <video id="outvid" data-src="https://videos.pexels.com/video-files/7683855/7683855-hd_1920_1080_30fps.mp4" poster="https://images.pexels.com/videos/7683855/adult-architecture-boy-building-7683855.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="wrap out">
+    <div><h2 class="big">Pick the place.<br>We’ll get you there.</h2><p>Start your shortlist, or leave your number and we’ll call.</p>
+      <div class="cta"><button class="btn sun" data-signup>Sign up</button><button class="btn glass" data-call>Get a call back</button></div></div>
+    <form id="form" novalidate>
+      <h3>Let’s connect</h3>
+      <div class="two2"><p><label for="fn">Name</label><input id="fn" name="name" autocomplete="name" required></p><p><label for="fp">Phone</label><input id="fp" name="tel" type="tel" autocomplete="tel" required></p></div>
+      <div class="two2"><p><label for="fc">Country</label><select id="fc"></select></p><p><label for="fs">Course</label><select id="fs"></select></p></div>
+      <div class="send"><button class="btn">Call me back</button><p id="said" role="status"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="offices"><h2>Our offices</h2><div id="omap"></div></div>
+    <div><h2>Courses</h2><ul id="fcourses"></ul></div>
+    <div><h2>Countries</h2><ul id="fcountries"></ul></div>
+  </div>
+  <div class="wrap legal"><p>Prototype. Numbers, prices and offices are sample data. Photos from Unsplash and Wikimedia Commons, videos from Pexels (Yan Krukau, RDNE Stock project).</p></div>
+</footer>
+
+<div id="toast" role="status"></div>
+<script src="world.js"></script>
+<script src="data.js?v=36"></script>
+<script src="photos.js?v=36"></script>
+<script src="faheen.js?v=36"></script>
+<script src="landing.js?v=36"></script>
+</body>
+</html>
