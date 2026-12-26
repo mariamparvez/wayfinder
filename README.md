@@ -1,6 +1,6 @@
 # Wayfinder
 
-A mobile-first prototype that helps students pick places and courses on a map, compare universities, choose a payment plan, and track their seat, visa, stay and loan help. Designed by [Mariam Parvez](http://mariamparvez.in).
+A mobile-first prototype that helps students pick places and courses on a map, compare universities, choose a payment plan, and track their seat, visa, stay and loan help.
 
 - Landing page: https://mariamparvez.github.io/wayfinder/
 - Prototype: https://mariamparvez.github.io/wayfinder/finder.html
