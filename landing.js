@@ -53,6 +53,7 @@ let x0 = null; $('#stage').onpointerdown = (e) => { x0 = e.clientX; }; addEventL
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; turnTo(); }, { threshold: 0.3 }).observe($('#stage'));
 
 /* ---------- Packages and courses ---------- */
+const allTile = (t, s) => `<li><a class="card all" href="finder.html"><div><b>${t}</b><svg viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${s}</span></div></a></li>`;
 const PACKS = [
   ['Dubai', 'ae', 'MBA, 12 months', 820000, 'photo-1512453979798-5ea266f8880c', 'Burj Khalifa above the Dubai skyline', 'AED ', 25.3],
   ['Paris', '', 'Design, 12 months', 940000, 'photo-1511739001486-6bfe10ce785f', 'Eiffel Tower in Paris by day', '€', 99.5],
@@ -60,14 +61,14 @@ const PACKS = [
   ['London', 'uk', 'Marketing, 12 months', 1480000, 'photo-1486299267070-83823f5448dd', 'Big Ben in London', '£', 120],
   ['Singapore', 'sg', 'Data Science, 16 months', 1620000, 'photo-1525625293386-3f8f99389edd', 'Marina Bay Sands in Singapore', 'S$', 71.8],
 ];
-$('#packs').innerHTML = PACKS.map(([t, p, c, n, id, alt, cur, inr]) => `<li><a class="card" ${p ? `href="finder.html?place=${p}"` : `href="#contact" data-pre="France"`}><img data-p src="${unsplash(id, 480, 640)}" alt="${alt}" loading="lazy"><div><b>${t}</b><span>${c}</span><span class="pr">From ${rs(n)}</span><span>(${cur}${(Math.round(n / inr / 100) * 100).toLocaleString('en-GB')})</span></div></a></li>`).join('');
+$('#packs').innerHTML = PACKS.map(([t, p, c, n, id, alt, cur, inr]) => `<li><a class="card" ${p ? `href="finder.html?place=${p}"` : `href="#contact" data-pre="France"`}><img data-p src="${unsplash(id, 480, 640)}" alt="${alt}" loading="lazy"><div><b>${t}</b><span>${c}</span><span class="pr">From ${rs(n)}</span><span>(${cur}${(Math.round(n / inr / 100) * 100).toLocaleString('en-GB')})</span></div></a></li>`).join('') + allTile('View all<br>packages', `${Object.keys(PLACES).length + 1} places to pick from`);
 const SUBJ = [
   ['mba', 'MBA', 'photo-1541339907198-e08756dedf3f', 'Graduates throwing their caps in the air'],
   ['uiux', 'UI/UX Design', 'photo-1587440871875-191322ee64b0', 'Designer sketching app screens on paper'],
   ['data', 'Data Science', 'photo-1763038311036-6d18805537e5', 'Woman working on a laptop with charts and graphs'],
   ['cs', 'Computer Science', 'photo-1613909207039-6b173b755cc1', 'Man working at a computer'],
 ];
-$('#subj').innerHTML = SUBJ.map(([k, t, id, alt], i) => { const l = LIST.filter((c) => c.key === k); return `<li><a class="card" href="finder.html?course=${k}"><img data-p src="${i ? unsplash(id, 640, 440) : unsplash(id, 1200, 840)}" alt="${alt}" loading="lazy"><div><b>${t}</b><span>${l.length} courses, from ${rs(Math.min(...l.map((c) => c.fee)))} a year</span></div></a></li>`; }).join('') + `<li><a class="card all" href="finder.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.500 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>See all courses</b><span>${LIST.length} courses in ${Object.keys(COURSES).length} subjects</span></div></a></li>`;
+$('#subj').innerHTML = SUBJ.map(([k, t, id, alt], i) => { const l = LIST.filter((c) => c.key === k); return `<li><a class="card" href="finder.html?course=${k}"><img data-p src="${i ? unsplash(id, 640, 440) : unsplash(id, 1200, 840)}" alt="${alt}" loading="lazy"><div><b>${t}</b><span>${l.length} courses, from ${rs(Math.min(...l.map((c) => c.fee)))} a year</span></div></a></li>`; }).join('') + `${allTile('See all<br>courses', `${LIST.length} courses in ${Object.keys(COURSES).length} subjects`)}`;
 
 /* ---------- Form, sign up ---------- */
 const countries = [...Object.values(PLACES).map((p) => p.name), 'France'].sort();
