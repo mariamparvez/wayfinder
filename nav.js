@@ -1,12 +1,14 @@
 /* The nav bar and the sign-up pop-up. Every page loads this one file, so the bar is always the same. */
 {
 const $ = (s, r = document) => r.querySelector(s);
-const home = !!$('#top.hero') || document.body.dataset.page === 'home', at0 = home ? '' : 'index.html';
+/* Another site can load this file too: data-base on <body> says where Wayfinder lives. */
+const B = document.body.dataset.base || '';
+const home = !!$('#top.hero') || document.body.dataset.page === 'home', at0 = home ? '' : B + 'index.html';
 /* Signed in or not, remembered on this device. The prototype always signs in as Bushra. */
 let me = false; try { me = localStorage.getItem('wayfinder-user') === 'bushra'; } catch {}
 const setMe = (on) => { try { on ? localStorage.setItem('wayfinder-user', 'bushra') : localStorage.removeItem('wayfinder-user'); } catch {} };
 $('#nav').innerHTML = `<div class="navl">
-    <a class="logo" href="${home ? '#top' : 'index.html'}" aria-label="Wayfinder home"><svg width="32" height="32" viewBox="0 0 38 38" aria-hidden="true"><rect class="lb" width="38" height="38" rx="11"/><path class="lw" d="M8.5 12.5 14 26.5l5-10.5 5 10.5 4.800-12.200" fill="none" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><circle class="ld" cx="29.300" cy="11.300" r="4.300"/></svg><b>Wayfinder</b></a>
+    <a class="logo" href="${home ? '#top' : B + 'index.html'}" aria-label="Wayfinder home"><svg width="32" height="32" viewBox="0 0 38 38" aria-hidden="true"><rect class="lb" width="38" height="38" rx="11"/><path class="lw" d="M8.5 12.5 14 26.5l5-10.5 5 10.5 4.800-12.200" fill="none" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><circle class="ld" cx="29.300" cy="11.300" r="4.300"/></svg><b>Wayfinder</b></a>
     <form class="search" role="search">
       <svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><circle cx="9.5" cy="9.500" r="6" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="m14.200 14.200 4.600 4.600" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
       <input id="find" type="search" placeholder="Search universities or courses" aria-label="Search universities or courses" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off">
@@ -16,7 +18,7 @@ $('#nav').innerHTML = `<div class="navl">
   <nav id="links" aria-label="Main"><a href="${at0}#why">Why us</a><a href="${at0}#stories">Students</a><a href="${at0}#countries">Countries</a><a href="${at0}#courses">Courses</a>${me ? "" : `<button class="onlymenu" data-login>Log in</button>`}</nav>
   <div class="navr">
     <button id="theme" class="icon" aria-label="Dark mode" aria-pressed="false"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></svg></button>
-    ${me ? `<div class="me"><button id="meb" aria-expanded="false" aria-controls="mem"><img src="bushra.webp" alt="" width="32" height="32"><span>Bushra Sabreen</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></button><ul id="mem" hidden><li><button data-me="profile">My profile</button></li><li><a href="finder.html?view=status">My status</a></li><li><button data-me="settings">Settings</button></li><li><button data-out>Log out</button></li></ul></div>` : `<button class="text" data-login>Log in</button><button class="btn sun" data-signup>Sign up</button>`}
+    ${me ? `<div class="me"><button id="meb" aria-expanded="false" aria-controls="mem"><img src="bushra.webp" alt="" width="32" height="32"><span>Bushra Sabreen</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg></button><ul id="mem" hidden><li><button data-me="profile">My profile</button></li><li><a href="${B}finder.html?view=status">My status</a></li><li><button data-me="settings">Settings</button></li><li><button data-out>Log out</button></li></ul></div>` : `<button class="text" data-login>Log in</button><button class="btn sun" data-signup>Sign up</button>`}
     <button id="menu" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M2 13h14"/></svg></button>
   </div>`;
 document.body.insertAdjacentHTML('beforeend', `<dialog id="sign" aria-labelledby="sT"><button class="icon x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
@@ -37,8 +39,8 @@ theme();
 const find = $('#find'), hits = $('#hits'); let at = 0, found = [];
 let all; /* read on first use, once data.js is there */
 const load = () => all ||= [
-  ...Object.entries(COURSES).map(([k, c]) => ({ t: c.name, s: 'Course', f: c.name + ' ' + c.titles.join(' '), u: 'finder.html?course=' + k })),
-  ...UNIS.map((u) => ({ t: u.name, s: `${u.city}, ${PLACES[u.place].name}`, f: `${u.name} ${u.city} ${PLACES[u.place].name} ${PLACES[u.place].also}`, u: `finder.html?place=${u.place}&q=${encodeURIComponent(u.name)}` })),
+  ...Object.entries(COURSES).map(([k, c]) => ({ t: c.name, s: 'Course', f: c.name + ' ' + c.titles.join(' '), u: B + 'finder.html?course=' + k })),
+  ...UNIS.map((u) => ({ t: u.name, s: `${u.city}, ${PLACES[u.place].name}`, f: `${u.name} ${u.city} ${PLACES[u.place].name} ${PLACES[u.place].also}`, u: `${B}finder.html?place=${u.place}&q=${encodeURIComponent(u.name)}` })),
 ];
 function look() {
   load();
@@ -66,8 +68,8 @@ const panel = (k) => { drop(false); sign.innerHTML = X + (k === 'profile'
   sign.showModal(); if ($('#sd')) $('#sd').onchange = () => $('#theme').click(); };
 document.addEventListener('click', (e) => {
   const q = (s) => e.target.closest(s);
-  if (q('[data-signup], [data-login]')) { setMe(true); if (sign.open) sign.close(); location.href = 'finder.html'; }
-  if (q('[data-out]')) { setMe(false); location.href = 'index.html'; }
+  if (q('[data-signup], [data-login]')) { setMe(true); if (sign.open) sign.close(); location.href = B + 'finder.html'; }
+  if (q('[data-out]')) { setMe(false); location.href = B + 'index.html'; }
   if (q('[data-me]')) panel(q('[data-me]').dataset.me);
   if (!q('.me')) drop(false);
   if (q('[data-close]') || e.target === sign) sign.close();
